@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cube-idm"
+version = "0.1.0"
+description = "Data collection and annotation tools for Cube-IDM"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+cube-idm = "cube_idm.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+

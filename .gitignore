@@ -1,0 +1,40 @@
+# Local data and generated artifacts
+data/
+datasets/
+raw/
+interim/
+annotations/
+predictions/
+releases/
+checkpoints/
+runs/
+outputs/
+
+# Large model and video files
+*.mp4
+*.mov
+*.mkv
+*.onnx
+*.pt
+*.pth
+*.safetensors
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Node
+node_modules/
+dist/
+
+# Editors and OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+.myflicker

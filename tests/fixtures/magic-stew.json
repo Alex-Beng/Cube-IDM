@@ -1,0 +1,50 @@
+{
+  "version": 2,
+  "format": "replay-inputs",
+  "sources": [
+    { "id": 1, "name": "solve.webm", "kind": "video", "fps": 30 }
+  ],
+  "frames": [],
+  "runs": [
+    {
+      "id": "run-1",
+      "sourceId": 1,
+      "config": {
+        "scramble": "R U R' U'",
+        "fps": 30,
+        "source_origin_seconds": 0
+      },
+      "result": {
+        "status": "solved",
+        "solved_frame_index": 60,
+        "steps": [
+          {
+            "frame_index": 30,
+            "geometry_option_index": 0,
+            "state_moves": ["R"],
+            "state_score": 0.1,
+            "color_error": 0.02,
+            "pose_flagged": false
+          },
+          {
+            "frame_index": 31,
+            "geometry_option_index": 0,
+            "state_moves": ["R"],
+            "state_score": 0.11,
+            "color_error": 0.03,
+            "pose_flagged": false
+          },
+          {
+            "frame_index": 60,
+            "geometry_option_index": 0,
+            "state_moves": ["U'"],
+            "state_score": 0.2,
+            "color_error": 0.05,
+            "pose_flagged": false
+          }
+        ]
+      }
+    }
+  ]
+}
+

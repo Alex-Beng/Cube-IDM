@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cube-IDM capture</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        font: 14px/1.5 system-ui, sans-serif;
+        background: #0f1317;
+        color: #e7ecef;
+      }
+      body { margin: 0; padding: 20px; max-width: 1100px; margin-inline: auto; }
+      h1 { font-size: 20px; margin: 0 0 4px; }
+      .sub { color: #8fa1ad; margin-bottom: 18px; }
+      .grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(300px, .65fr); gap: 18px; }
+      .card { background: #161e24; border: 1px solid #29323a; border-radius: 10px; padding: 14px; }
+      video { width: 100%; max-height: 62vh; background: #000; border-radius: 8px; }
+      .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+      button { background: #22303a; color: #e7ecef; border: 1px solid #344651; border-radius: 6px; padding: 7px 11px; cursor: pointer; }
+      button:hover { background: #2b3d49; }
+      button.primary { background: #1d5f4a; border-color: #2d8f70; }
+      button.danger { background: #5a2b2b; border-color: #8f3d3d; }
+      button:disabled { opacity: .45; cursor: not-allowed; }
+      label { display: flex; flex-direction: column; gap: 4px; color: #9fb0bc; font-size: 12px; }
+      input, select, textarea { background: #0f151a; color: #e7ecef; border: 1px solid #344651; border-radius: 5px; padding: 6px; font: inherit; }
+      .fields { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+      .status { display: grid; gap: 6px; margin: 10px 0; font-size: 12px; }
+      .pill { display: inline-block; padding: 2px 8px; border-radius: 999px; background: #22303a; }
+      .ok { color: #79d7a5; } .warn { color: #f0c674; } .bad { color: #ee8a8a; }
+      #log { height: 180px; overflow: auto; background: #0c1115; border-radius: 6px; padding: 8px; font: 12px/1.45 ui-monospace, monospace; }
+      .hint { color: #7d8f9b; font-size: 12px; margin-top: 8px; }
+      @media (max-width: 820px) { .grid { grid-template-columns: 1fr; } }
+    </style>
+  </head>
+  <body>
+    <h1>Cube-IDM capture</h1>
+    <div class="sub">Record a solve and the GAN smart-cube stream on one clock. Save the video and JSON together.</div>
+    <div class="grid">
+      <section class="card">
+        <video id="preview" muted playsinline></video>
+        <div class="row" style="margin-top: 12px">
+          <button id="camera">Connect camera</button>
+          <button id="cube">Connect cube</button>
+          <button id="start" class="primary" disabled>Start capture</button>
+          <button id="stop" class="danger" disabled>Stop</button>
+        </div>
+        <div class="status">
+          <div>camera: <span id="cameraStatus" class="bad">not connected</span></div>
+          <div>cube: <span id="cubeStatus" class="bad">not connected</span></div>
+          <div>recording: <span id="recordStatus" class="bad">idle</span> · <span id="elapsed">0.0s</span> · events <span id="count">0</span></div>
+        </div>
+        <div class="row">
+          <button id="marker" disabled>Add marker</button>
+          <button id="saveJson" disabled>Save capture JSON</button>
+          <button id="saveVideo" disabled>Save video</button>
+        </div>
+        <div class="hint">Start emits a short 880 Hz sync beep. Keep it audible in the recording; it can be used to refine video/cube alignment.</div>
+      </section>
+      <section class="card">
+        <div class="fields">
+          <label>session id <input id="sessionId" placeholder="2026-12-01-cuber-a-001" /></label>
+          <label>cuber id <input id="cuberId" value="anon-001" /></label>
+          <label>cube model <input id="cubeModel" placeholder="GAN356 i3" /></label>
+          <label>lighting <input id="lighting" value="indoor" /></label>
+          <label>scramble <input id="scramble" placeholder="R U R' U'" /></label>
+          <label>camera <select id="cameraKind"><option>handheld</option><option>fixed</option></select></label>
+        </div>
+        <div class="row" style="margin-top: 10px">
+          <label style="flex-direction: row; align-items: center"><input id="solved" type="checkbox" /> solved endpoint</label>
+          <label style="flex-direction: row; align-items: center"><input id="audio" type="checkbox" checked /> record audio</label>
+          <label style="flex-direction: row; align-items: center"><input id="consent" type="checkbox" /> consent</label>
+        </div>
+        <div id="log" style="margin-top: 12px"></div>
+      </section>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
+

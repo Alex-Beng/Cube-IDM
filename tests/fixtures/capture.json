@@ -1,0 +1,80 @@
+{
+  "schema": "cube-idm/capture/v1",
+  "captureId": "2026-12-01-cuber-a-001",
+  "startedAt": "2026-12-01T10:00:00.000Z",
+  "recording": {
+    "startPerfMs": 10000,
+    "stopPerfMs": 20000,
+    "durationMs": 10000,
+    "fileName": "solve.webm",
+    "mimeType": "video/webm;codecs=vp9,opus",
+    "video": { "width": 1920, "height": 1080, "frameRate": 60 }
+  },
+  "cube": {
+    "deviceName": "GAN356 i3",
+    "hardware": {
+      "type": "HARDWARE",
+      "hardwareName": "GAN356 i3",
+      "softwareVersion": "1.2.3",
+      "gyroSupported": true
+    },
+    "initialFacelets": "UUUUUUUUURRRRRRRRRFFFFFFFFFDDDDDDDDDLLLLLLLLLBBBBBBBBB",
+    "lastFacelets": "UUUUUUUUURRRRRRRRRFFFFFFFFFDDDDDDDDDLLLLLLLLLBBBBBBBBB",
+    "events": [
+      {
+        "type": "MOVE",
+        "timestamp": 11000,
+        "perfMs": 11000,
+        "videoSeconds": 1.0,
+        "serial": 1,
+        "face": 1,
+        "direction": 0,
+        "move": "R",
+        "cubeTimestamp": 1000
+      },
+      {
+        "type": "MOVE",
+        "timestamp": 11012,
+        "perfMs": 11012,
+        "videoSeconds": 1.012,
+        "serial": 2,
+        "face": 1,
+        "direction": 0,
+        "move": "R",
+        "cubeTimestamp": 1012
+      },
+      {
+        "type": "MOVE",
+        "timestamp": 12000,
+        "perfMs": 12000,
+        "videoSeconds": 2.0,
+        "serial": 3,
+        "face": 0,
+        "direction": 1,
+        "move": "U'",
+        "cubeTimestamp": 2000
+      },
+      {
+        "type": "GYRO",
+        "timestamp": 12100,
+        "perfMs": 12100,
+        "videoSeconds": 2.1,
+        "quaternion": { "x": 0, "y": 0, "z": 0, "w": 1 }
+      }
+    ]
+  },
+  "session": {
+    "sessionId": "2026-12-01-cuber-a-001",
+    "cuberId": "anon-001",
+    "cubeModel": "GAN356 i3",
+    "lighting": "indoor",
+    "scramble": "R U R' U'",
+    "camera": "handheld",
+    "solvedEndpoint": true,
+    "consent": true
+  },
+  "markers": [
+    { "kind": "audio_beep", "label": "start", "perfMs": 10020, "videoSeconds": 0.02 }
+  ]
+}
+
